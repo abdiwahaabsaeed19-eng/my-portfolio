@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Abdirahman Deeq's personal portfolio — web development, computer technology and forex trading.">
+  <meta name="theme-color" content="#06101f">
+  <title>Abdirahman Deeq | Personal Portfolio</title>
+  <style>
+    :root {
+      --bg: #06101f;
+      --surface: #0b1b2d;
+      --surface-2: #10263b;
+      --text: #f4f8ff;
+      --muted: #b2c0d1;
+      --accent: #00e58b;
+      --accent-2: #00b879;
+      --line: rgba(255,255,255,.11);
+      --shadow: 0 22px 60px rgba(0,0,0,.32);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 82% 12%, rgba(0,229,139,.13), transparent 28%),
+        radial-gradient(circle at 10% 55%, rgba(0,184,121,.08), transparent 28%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    .container { width: min(1160px, 90%); margin: auto; }
+    .navbar {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(6,16,31,.9);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo { font-size: 1.25rem; font-weight: 850; letter-spacing: -.04em; white-space: nowrap; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 25px; list-style: none; color: var(--muted); font-size: .94rem; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: var(--surface); color: var(--text); padding: 8px 12px; border-radius: 10px; cursor: pointer; }
+    .hero { min-height: 650px; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 55px; padding: 82px 0 76px; }
+    .eyebrow { color: var(--accent); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: .78rem; }
+    h1 { font-size: clamp(2.8rem, 6vw, 5.1rem); line-height: 1.04; letter-spacing: -.055em; margin: 18px 0; }
+    h1 span, .gradient-text { background: linear-gradient(90deg, var(--accent), #8fffc9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy { max-width: 650px; color: var(--muted); font-size: 1.08rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 21px; border-radius: 12px; font-weight: 750; border: 1px solid var(--line); transition: .2s; cursor: pointer; }
+    .btn-primary { color: #032016; background: var(--accent); border-color: var(--accent); }
+    .btn-secondary { background: rgba(255,255,255,.035); }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,229,139,.16); }
+    .profile-wrap { display: grid; place-items: center; }
+    .profile-card {
+      width: min(390px, 100%); aspect-ratio: .88; border-radius: 34px;
+      background: linear-gradient(145deg, rgba(0,229,139,.2), rgba(0,184,121,.08));
+      border: 2px solid rgba(0,229,139,.8); box-shadow: 0 0 55px rgba(0,229,139,.15), var(--shadow);
+      position: relative; overflow: hidden; display: flex; align-items: flex-end; justify-content: center;
+    }
+    .profile-card::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, transparent 0 52px, rgba(0,229,139,.055) 52px 90px); }
+    .avatar-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 24%; }
+    .floating-tag { position: absolute; z-index: 2; bottom: 18px; left: 5%; right: 5%; text-align: center; background: rgba(4,29,23,.92); border: 1px solid rgba(0,229,139,.35); border-radius: 13px; padding: 10px 12px; color: #eafff5; font-size: .85rem; font-weight: 700; backdrop-filter: blur(10px); }
+    .hero-highlights { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 36px; color: #e7f3ef; font-weight: 650; }
+    .hero-highlights span { display: flex; align-items: center; gap: 9px; }
+    .hero-highlights b { color: var(--accent); font-size: 1.25rem; }
+    section { padding: 82px 0; }
+    .section-head { margin-bottom: 34px; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.04em; margin-top: 8px; }
+    .section-head p { color: var(--muted); max-width: 680px; margin-top: 8px; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 25px; }
+    .panel { background: linear-gradient(145deg, rgba(16,38,59,.94), rgba(11,27,45,.94)); border: 1px solid var(--line); border-radius: 20px; padding: 27px; box-shadow: var(--shadow); }
+    .panel p { color: var(--muted); }
+    .quick-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .fact { padding: 17px; background: rgba(255,255,255,.035); border: 1px solid var(--line); border-radius: 14px; }
+    .fact strong { display: block; color: var(--accent); font-size: 1.2rem; }
+    .fact span { color: var(--muted); font-size: .87rem; }
+    .skills-grid, .services-grid, .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .skill, .service, .project { background: var(--surface); border: 1px solid var(--line); border-radius: 17px; padding: 22px; transition: .2s; }
+    .skill:hover, .service:hover, .project:hover { transform: translateY(-5px); border-color: rgba(0,229,139,.5); }
+    .skill .symbol, .service .symbol { font-size: 1.55rem; margin-bottom: 12px; }
+    .skill h3, .service h3, .project h3 { font-size: 1.05rem; margin-bottom: 5px; }
+    .skill p, .service p, .project p { color: var(--muted); font-size: .91rem; }
+    .project-top { height: 125px; border-radius: 12px; margin-bottom: 17px; display: grid; place-items: center; font-size: 2.3rem; background: linear-gradient(135deg, rgba(0,229,139,.16), rgba(0,184,121,.12)); }
+    .project a { color: var(--accent); font-size: .9rem; display: inline-block; margin-top: 13px; }
+    .timeline { border-left: 2px solid rgba(0,229,139,.5); padding-left: 23px; }
+    .timeline-item { position: relative; margin-bottom: 22px; }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-item::before { content: ""; position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); left: -29px; top: 9px; }
+    .timeline-item p { color: var(--muted); }
+    .contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 22px; }
+    .contact-list { display: grid; gap: 14px; margin-top: 18px; color: var(--muted); overflow-wrap: anywhere; }
+    .contact-form { display: grid; gap: 13px; }
+    .contact-form input, .contact-form textarea { width: 100%; background: rgba(255,255,255,.04); color: var(--text); border: 1px solid var(--line); border-radius: 11px; padding: 13px 14px; outline: none; }
+    .contact-form input:focus, .contact-form textarea:focus { border-color: var(--accent); }
+    .contact-form textarea { min-height: 135px; resize: vertical; }
+    .form-note { color: var(--muted); font-size: .82rem; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); text-align: center; font-size: .9rem; }
+    .socials { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .socials a { border: 1px solid var(--line); border-radius: 10px; padding: 7px 11px; color: var(--muted); font-size: .88rem; }
+    .socials a:hover { color: var(--accent); border-color: var(--accent); }
+    .reveal { opacity: 0; transform: translateY(18px); transition: .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } .reveal { opacity: 1; transform: none; } }
+    @media (max-width: 800px) {
+      .hero, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 60px; text-align: center; }
+      .hero-copy { margin: auto; }
+      .actions, .hero-highlights, .socials { justify-content: center; }
+      .profile-wrap { order: -1; }
+      .profile-card { width: min(310px, 85%); }
+      .skills-grid, .services-grid, .projects-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 20px 5%; background: #091626; border-bottom: 1px solid var(--line); flex-direction: column; gap: 15px; }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: block; }
+    }
+    @media (max-width: 520px) {
+      section { padding: 62px 0; }
+      .skills-grid, .services-grid, .projects-grid, .quick-facts { grid-template-columns: 1fr; }
+      .panel { padding: 21px; }
+      .logo { font-size: 1.08rem; }
+      .hero-highlights { gap: 13px; flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="logo" href="#home">ABDIRAHMAN <span>DEEQ</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero" id="home">
+        <div>
+          <p class="eyebrow">Welcome to my portfolio website</p>
+          <h1>Hi, I'm <span>Abdirahman Deeq</span></h1>
+          <p class="hero-copy">I am passionate about web development, computer technology, graphic design and forex trading. I enjoy learning new skills, solving problems and turning ideas into useful digital experiences.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projects">View My Work</a>
+            <a class="btn btn-secondary" href="#contact">Contact Me</a>
+          </div>
+          <div class="hero-highlights">
+            <span><b>▣</b> Web Development</span>
+            <span><b>↗</b> Forex Trading</span>
+            <span><b>◆</b> Lifelong Learner</span>
+          </div>
+        </div>
+        <div class="profile-wrap">
+          <div class="profile-card">
+            <img class="avatar-img" src="abdi.png" alt="Portrait of Abdirahman Deeq">
+            <div class="floating-tag">Web Development&nbsp; | &nbsp;Technology&nbsp; | &nbsp;Forex</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="reveal">
+        <div class="section-head">
+          <p class="eyebrow">Get to know me</p>
+          <h2>About <span class="gradient-text">Me</span></h2>
+          <p>A little introduction about my interests, goals and what I am working towards.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <h3 style="margin-bottom:12px">Who I Am</h3>
+            <p>My name is Abdirahman Deeq. I am a technology enthusiast and a creative digital learner who is developing practical skills in web development, computer technology and design. I am also interested in the forex market and the importance of disciplined risk management.</p>
+            <p style="margin-top:13px">My goal is to keep learning, build useful projects and grow into a skilled technology professional through consistency, patience and practice.</p>
+          </div>
+          <div class="panel quick-facts">
+            <div class="fact"><strong>Web</strong><span>Development</span></div>
+            <div class="fact"><strong>Design</strong><span>Creative work</span></div>
+            <div class="fact"><strong>IT</strong><span>Computer technology</span></div>
+            <div class="fact"><strong>Growth</strong><span>Always improving</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="reveal">
+        <div class="section-head">
+          <p class="eyebrow">What I am learning</p>
+          <h2>My <span class="gradient-text">Skills</span></h2>
+          <p>Areas I practise and continue to develop.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill"><div class="symbol">🌐</div><h3>HTML5</h3><p>Building the structure of web pages.</p></article>
+          <article class="skill"><div class="symbol">🎨</div><h3>CSS3</h3><p>Styling layouts, colors and responsive pages.</p></article>
+          <article class="skill"><div class="symbol">💻</div><h3>Web Development</h3><p>Learning to create modern websites.</p></article>
+          <article class="skill"><div class="symbol">🖌️</div><h3>Graphic Design</h3><p>Creating visual ideas and digital designs.</p></article>
+          <article class="skill"><div class="symbol">🧰</div><h3>Computer Technology</h3><p>Computer hardware and technical support fundamentals.</p></article>
+          <article class="skill"><div class="symbol">📈</div><h3>Forex Trading</h3><p>Studying currency markets, trading concepts and risk management.</p></article>
+          <article class="skill"><div class="symbol">📊</div><h3>Technical Analysis</h3><p>Studying charts, trends and market structure.</p></article>
+          <article class="skill"><div class="symbol">🔀</div><h3>Git & GitHub</h3><p>Learning version control and project collaboration.</p></article>
+          <article class="skill"><div class="symbol">📱</div><h3>Responsive Design</h3><p>Making websites work on phones and computers.</p></article>
+        </div>
+      </section>
+
+      <section id="services" class="reveal">
+        <div class="section-head">
+          <p class="eyebrow">What I can work on</p>
+          <h2>My <span class="gradient-text">Services</span></h2>
+          <p>Practical beginner-level work based on my current learning and experience.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service"><div class="symbol">🧑‍💻</div><h3>Basic Websites</h3><p>Simple personal pages and beginner websites using HTML and CSS.</p></article>
+          <article class="service"><div class="symbol">🖼️</div><h3>Graphic Design</h3><p>Simple social media graphics, banners and visual concepts.</p></article>
+          <article class="service"><div class="symbol">🛠️</div><h3>Computer Support</h3><p>Basic computer setup, troubleshooting and technology assistance.</p></article>
+        </div>
+      </section>
+
+      <section id="projects" class="reveal">
+        <div class="section-head">
+          <p class="eyebrow">Things I have worked on</p>
+          <h2>My <span class="gradient-text">Projects</span></h2>
+          <p>Some example project categories. Replace these descriptions with links to your published work when available.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project"><div class="project-top">🧑‍💼</div><h3>Personal Portfolio</h3><p>A personal website introducing my skills, interests and work.</p><a href="#contact">Ask about this project →</a></article>
+          <article class="project"><div class="project-top">💻</div><h3>Web Practice Projects</h3><p>Web pages and small projects created while practising HTML and CSS.</p><a href="#contact">Ask about this project →</a></article>
+          <article class="project"><div class="project-top">🎨</div><h3>Design Concepts</h3><p>Visual design ideas and creative graphics for digital platforms.</p><a href="#contact">Ask about this project →</a></article>
+        </div>
+      </section>
+
+      <section id="experience" class="reveal">
+        <div class="section-head">
+          <p class="eyebrow">My journey</p>
+          <h2>Learning & <span class="gradient-text">Growth</span></h2>
+        </div>
+        <div class="panel timeline">
+          <div class="timeline-item"><h3>Web Development</h3><p>Practising HTML and CSS and building projects to strengthen my foundation.</p></div>
+          <div class="timeline-item"><h3>Computer Technology</h3><p>Developing knowledge of computer hardware, support and IT fundamentals.</p></div>
+          <div class="timeline-item"><h3>Trading Education</h3><p>Studying forex concepts, chart analysis and responsible risk management.</p></div>
+        </div>
+      </section>
+
+      <section id="contact" class="reveal">
+        <div class="section-head">
+          <p class="eyebrow">Let's connect</p>
+          <h2>Contact <span class="gradient-text">Me</span></h2>
+          <p>Have a question or want to discuss a project? Send me a message.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="panel">
+            <h3>Contact details</h3>
+            <p style="margin-top:8px">Use the contact form or connect with me through my social profiles.</p>
+            <div class="contact-list">
+              <div>✉️ Email: <span>ADD-YOUR-EMAIL@example.com</span></div>
+              <div>📍 Location: <span>Hargeisa, Somaliland</span></div>
+            </div>
+            <div class="socials">
+              <a href="#" aria-label="GitHub profile">GitHub</a>
+              <a href="#" aria-label="LinkedIn profile">LinkedIn</a>
+              <a href="#" aria-label="Instagram profile">Instagram</a>
+            </div>
+          </div>
+          <form class="panel contact-form" id="contactForm">
+            <input id="senderName" type="text" placeholder="Your name" autocomplete="name" required>
+            <input id="senderEmail" type="email" placeholder="Your email" autocomplete="email" required>
+            <textarea id="senderMessage" placeholder="Write your message..." required></textarea>
+            <button class="btn btn-primary" type="submit">Send Message</button>
+            <p class="form-note">Before using the form, replace the example email address in the JavaScript with your real email address.</p>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer><div class="container">© <span id="year"></span> Abdirahman Deeq. Built with HTML, CSS & JavaScript.</div></footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(section => revealObserver.observe(section));
+
+    document.getElementById('contactForm').addEventListener('submit', event => {
+      event.preventDefault();
+
+      const name = document.getElementById('senderName').value.trim();
+      const email = document.getElementById('senderEmail').value.trim();
+      const message = document.getElementById('senderMessage').value.trim();
+
+      // IMPORTANT: Replace this with your real email address.
+      const destination = 'ADD-YOUR-EMAIL@example.com';
+
+      if (destination === 'ADD-YOUR-EMAIL@example.com') {
+        alert('Please add your real email address in the contact form code first.');
+        return;
+      }
+
+      const subject = encodeURIComponent('Portfolio contact from ' + name);
+      const body = encodeURIComponent('From: ' + name + ' (' + email + ')\\n\\n' + message);
+      window.location.href = `mailto:${destination}?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
